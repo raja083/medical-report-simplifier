@@ -1,0 +1,256 @@
+/* src/App.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #3b82f6; /* Blue 500 */
+  --primary-hover: #2563eb; /* Blue 600 */
+  --text-primary: #1f2937; /* Gray 800 */
+  --text-secondary: #6b7280; /* Gray 500 */
+  --bg-color: #f3f4f6; /* Gray 100 */
+  --card-bg: #ffffff;
+  --border-color: #e5e7eb; /* Gray 200 */
+  --status-high: #ef4444; /* Red 500 */
+  --status-low: #f97316; /* Orange 500 */
+  --status-normal: #22c55e; /* Green 500 */
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  display: flex;
+  justify-content: center;
+  padding: 2rem 1rem;
+}
+
+.app-container {
+  width: 100%;
+  max-width: 650px;
+}
+
+.app-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.app-header h1 {
+  font-size: 2.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.app-header p {
+  font-size: 1.125rem;
+  color: var(--text-secondary);
+  margin-top: 0.5rem;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  margin-bottom: 1.5rem;
+}
+
+/* --- Input Card Styles --- */
+.input-card form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.file-upload-area {
+  border: 2px dashed var(--border-color);
+  border-radius: 8px;
+  padding: 1.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.file-upload-area:hover {
+  border-color: var(--primary-color);
+  background-color: #eff6ff; /* Blue 50 */
+}
+
+.file-upload-area p {
+  margin: 0.5rem 0;
+  color: var(--text-primary);
+}
+
+.file-upload-area .file-name {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+#file-upload {
+  display: none;
+}
+
+.separator {
+  display: flex;
+  align-items: center;
+  text-align: center;
+  color: var(--text-secondary);
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.separator::before, .separator::after {
+  content: '';
+  flex: 1;
+  border-bottom: 1px solid var(--border-color);
+}
+.separator span {
+  padding: 0 1rem;
+}
+
+textarea {
+  width: calc(100% - 24px); /* Full width minus padding */
+  padding: 12px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  resize: vertical;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.4);
+}
+
+.submit-btn {
+  padding: 14px 20px;
+  border: none;
+  background-color: var(--primary-color);
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 600;
+  transition: background-color 0.2s, transform 0.1s;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 50px;
+}
+
+.submit-btn:hover {
+  background-color: var(--primary-hover);
+}
+
+.submit-btn:disabled {
+  background-color: #9ca3af; /* Gray 400 */
+  cursor: not-allowed;
+}
+
+/* --- Result Card Styles --- */
+.result-card h2 {
+  margin-top: 0;
+  font-size: 1.75rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summary-section, .explanation-section, .details-section {
+  margin-bottom: 2rem;
+}
+
+.summary-section p {
+  font-size: 1.125rem;
+  font-weight: 500;
+  background-color: #eff6ff;
+  border-left: 4px solid var(--primary-color);
+  padding: 1rem;
+  border-radius: 0 8px 8px 0;
+}
+
+.explanation-section ul {
+  list-style-type: '✓  ';
+  padding-left: 1.5rem;
+}
+
+.explanation-section li {
+  margin-bottom: 0.75rem;
+  line-height: 1.6;
+}
+
+.details-section h4 {
+  margin-bottom: 1rem;
+}
+
+.result-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+}
+
+.item-details {
+  display: flex;
+  flex-direction: column;
+}
+
+.item-name {
+  font-weight: 600;
+  font-size: 1.125rem;
+}
+
+.item-ref-range {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.item-value {
+  text-align: right;
+}
+
+.item-value > span:first-child {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin-right: 1rem;
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 9999px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: white;
+  text-transform: uppercase;
+}
+
+.status-high { background-color: var(--status-high); }
+.status-low { background-color: var(--status-low); }
+.status-normal { background-color: var(--status-normal); }
+
+/* --- Error & Loading Styles --- */
+.error-card {
+  background-color: #fee2e2; /* Red 100 */
+  color: #b91c1c; /* Red 800 */
+  text-align: center;
+  font-weight: 500;
+}
+
+.spinner {
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  border-top-color: #fff;
+  width: 20px;
+  height: 20px;
+  animation: spin 1s ease-in-out infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
